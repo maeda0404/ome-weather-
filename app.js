@@ -6,7 +6,7 @@
 const CONFIG = {
   latitude: 35.780108,
   longitude: 139.320295,
-  placeName: '青梅市新町',
+  placeName: '青梅市',
   timezone: 'Asia/Tokyo',
 
   // 表示する時間帯（当日・1時間ごと）
