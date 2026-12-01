@@ -36,9 +36,8 @@ html, body {
   letter-spacing: 4px;
   text-shadow: 0 3px 6px rgba(0,0,0,.25);
 }
-/* 地名は表示しない → 「12月1日の天気」 */
-.title-sep { display: none; }
-#placeLabel { display: none; }
+/* 「12月1日　青梅市の天気」 */
+.title-sep { display: inline-block; width: 48px; }
 .header-right { text-align: right; }
 .clock {
   font-size: 64px;
