@@ -36,7 +36,9 @@ html, body {
   letter-spacing: 4px;
   text-shadow: 0 3px 6px rgba(0,0,0,.25);
 }
-.title-sep { display: inline-block; width: 48px; }
+/* 地名は表示しない → 「12月1日の天気」 */
+.title-sep { display: none; }
+#placeLabel { display: none; }
 .header-right { text-align: right; }
 .clock {
   font-size: 64px;
@@ -58,7 +60,7 @@ html, body {
   padding: 16px 16px 16px 16px;
   display: grid;
   grid-template-columns: 110px 1fr;
-  grid-template-rows: 78px 150px 1fr 120px 170px;
+  grid-template-rows: 78px 150px 1fr 140px 170px;
   column-gap: 12px;
   row-gap: 10px;
   box-shadow: 0 6px 18px rgba(0,0,0,.25);
@@ -80,9 +82,19 @@ html, body {
 .label small { font-size: 20px; margin-top: 6px; }
 .label-wind { font-size: 30px; }
 
+/* 降水量ラベル（board内7番目の要素）：「降水量(mm)」を枠内に収める */
+.board > .label:nth-child(7) {
+  font-size: 30px;
+  line-height: 1.1;
+}
+.board > .label:nth-child(7) small {
+  font-size: 18px;
+  margin-top: 4px;
+}
+
 .cells {
   display: grid;
-  grid-template-columns: repeat(var(--cols, 16), 1fr);
+  grid-template-columns: repeat(var(--cols, 15), 1fr);
   position: relative;
 }
 
