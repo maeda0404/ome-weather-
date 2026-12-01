@@ -1,0 +1,241 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1f6fd1;
+  font-family: "BIZ UDPGothic", "Meiryo", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+/* ===== 1920×1080 固定ステージ（JSで画面にフィット） ===== */
+#stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  background: linear-gradient(180deg, #3d8ef0 0%, #1f6fd1 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 0 32px;
+}
+
+/* ===== ヘッダー ===== */
+.header {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+}
+.title {
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-shadow: 0 3px 6px rgba(0,0,0,.25);
+}
+.title-sep { display: inline-block; width: 48px; }
+.header-right { text-align: right; }
+.clock {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.issued {
+  margin-top: 10px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* ===== ボード ===== */
+.board {
+  flex: 1;
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 16px 16px 16px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  grid-template-rows: 78px 150px 1fr 120px 170px;
+  column-gap: 12px;
+  row-gap: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+
+.label {
+  background: #4a4a4a;
+  color: #fff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+}
+.label small { font-size: 20px; margin-top: 6px; }
+.label-wind { font-size: 30px; }
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 16), 1fr);
+  position: relative;
+}
+
+/* 過去の時間帯は薄く */
+.past { opacity: .35; }
+
+/* ===== 時刻行 ===== */
+.row-time { column-gap: 6px; }
+.time-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 46px;
+  font-weight: 800;
+  color: #333;
+  font-variant-numeric: tabular-nums;
+}
+.time-cell.day   { background: #ffe94a; }
+.time-cell.night { background: #a596e6; color: #fff; }
+.time-cell.now {
+  outline: 6px solid #e8231f;
+  outline-offset: -6px;
+}
+
+/* ===== 天気行 ===== */
+.row-weather { border-bottom: 3px solid #d0d0d0; }
+.weather-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px dashed #e2e2e2;
+  min-width: 0;
+}
+.weather-cell:last-child { border-right: none; }
+.weather-cell img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+.weather-name {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #333;
+  white-space: nowrap;
+}
+
+/* ===== 気温行 ===== */
+.row-temp {
+  background:
+    repeating-linear-gradient(180deg, transparent 0, transparent 59px, #e4e4e4 59px, #e4e4e4 60px);
+  border-bottom: 3px solid #d0d0d0;
+}
+.temp-chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.temp-line {
+  fill: none;
+  stroke: #2b9a1e;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.temp-point { fill: #2b9a1e; }
+.temp-text {
+  font-size: 48px;
+  font-weight: 800;
+  fill: #2b9a1e;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 8px;
+  font-family: "BIZ UDPGothic", "Meiryo", sans-serif;
+}
+.temp-text.max { fill: #e8231f; }
+.temp-text.min { fill: #1f6fd1; }
+.temp-chart .past-g { opacity: .35; }
+
+/* ===== 降水量行 ===== */
+.row-precip { border-bottom: 3px solid #d0d0d0; }
+.precip-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  color: #777;
+  font-variant-numeric: tabular-nums;
+}
+.precip-cell.wet   { color: #1f6fd1; font-weight: 800; }
+.precip-cell.heavy { color: #e8231f; font-weight: 800; }
+
+/* ===== 風行 ===== */
+.row-wind { column-gap: 6px; }
+.wind-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid #8a8a8a;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f4f4f4;
+  min-width: 0;
+}
+.wind-dir {
+  width: 100%;
+  background: #5a5a5a;
+  color: #fff;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+.wind-arrow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wind-arrow svg { width: 56px; height: 56px; }
+.wind-arrow path { fill: #2b9a1e; }
+.wind-speed {
+  font-size: 32px;
+  font-weight: 800;
+  color: #333;
+  padding-bottom: 6px;
+  white-space: nowrap;
+}
+.wind-speed small { font-size: 20px; }
+.wind-cell.warn  { background: #fff3c4; }
+.wind-cell.warn path  { fill: #f08c00; }
+.wind-cell.alert { background: #ffd6d6; }
+.wind-cell.alert path { fill: #e8231f; }
+.wind-cell.alert .wind-speed { color: #e8231f; }
+
+/* ===== フッター ===== */
+.footer {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+}
+.message.error {
+  background: #e8231f;
+  padding: 4px 16px;
+  border-radius: 6px;
+}
